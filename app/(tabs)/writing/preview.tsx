@@ -114,7 +114,7 @@ export default function PreviewScreen() {
           justifyContent: "space-between",
           width: "100%",
           alignItems: "center",
-          marginBottom: spacing * 2.5,
+          marginBottom: spacing * 3,
         }}
       >
         <Image
@@ -142,8 +142,7 @@ export default function PreviewScreen() {
           width: imageWidth,
           alignItems: "center",
           justifyContent: "space-between",
-          marginBottom: spacing * 2,
-
+          marginBottom: spacing * 3,
           gap: spacing / 2,
         }}
       >
@@ -195,7 +194,7 @@ export default function PreviewScreen() {
             numberOfLines={1}
             ellipsizeMode="tail"
           >
-            03 | 만드신 이야기를 등록하세요.
+            03 | 대한민국 국군에게 응원메시지를 전송하세요
           </Text>
         </View>
       </View>
@@ -205,123 +204,51 @@ export default function PreviewScreen() {
         ref={skinRef}
         options={{ format: "jpg", quality: 0.9 }}
         style={{
-          backgroundColor: "#fff",
           width: imageWidth,
-          alignItems: "center",
-          justifyContent: "center", // ✅ 중앙 정렬 추가
-          paddingVertical: spacing * 0.8, // ✅ 여백 약간 추가
+          height: imageHeight,
         }}
       >
-        {/* 상단 로고 두 개 */}
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            width: "100%",
-            alignItems: "center",
-            paddingHorizontal: spacing * 0.8,
-            marginBottom: spacing * 0.7,
-          }}
-        >
-          <Image
-            source={require("../../../assets/images/military/logo1.jpg")}
-            style={{
-              width: width * 0.24,
-              height: (width * 0.24) / (921 / 227),
-              resizeMode: "contain",
-            }}
-          />
-          <Text
-            style={{
-              fontSize: fontSize*1.4,
-              fontWeight: "bold",
-              marginRight:spacing
-            }}
-          >
-            나의 응원메세지
-          </Text>
-        </View>
-
         {/* 본문 이미지 + 글귀 */}
-        <View
+
+        <ImageBackground
+          source={imageSource}
           style={{
-            width: "95%", // ✅ 중앙정렬 위해 고정 비율
-            aspectRatio: 4000 / 2250,
-            alignItems: "center",
+            width: "100%",
+            height: "100%",
             justifyContent: "center",
+            alignItems: "center",
           }}
+          resizeMode="contain"
         >
-          <ImageBackground
-            source={imageSource}
+          <View
             style={{
-              width: "100%",
-              height: "100%",
-              justifyContent: "center",
-              alignItems: "center",
+              position: "absolute",
+              width: textBoxWidth,
+              height: textBoxHeight,
+              top,
+              bottom,
+              left,
+              right,
+              borderRadius: 6,
+              padding: 10,
             }}
-            resizeMode="contain"
           >
-            <View
+            <Text
               style={{
-                position: "absolute",
-                width: textBoxWidth,
-                height: textBoxHeight,
-                top,
-                bottom,
-                left,
-                right,
-                borderRadius: 6,
-                padding: 10,
+                color: "#222",
+                fontSize:
+                  selectedFont === "Jinu"
+                    ? fontSize * 1.7
+                    : selectedFont === "Nanum"
+                    ? fontSize * 1.5
+                    : fontSize * 1.9,
+                fontFamily: selectedFont as string,
               }}
             >
-              <Text
-                style={{
-                  color: "#222",
-                  fontSize:
-                    selectedFont === "Jinu"
-                      ? fontSize * 1.7
-                      : selectedFont === "Nanum"
-                      ? fontSize * 1.5
-                      : fontSize * 1.9,
-                  fontFamily: selectedFont as string,
-                }}
-              >
-                {text}
-              </Text>
-            </View>
-          </ImageBackground>
-        </View>
-
-        {/* 하단 로고 */}
-        <View
-          style={{
-            width: "100%",
-            flexDirection: "row",
-            justifyContent: "flex-end",
-            alignItems: "flex-end",
-            marginTop: spacing * 0.7,
-            gap: spacing * 0.9,
-            paddingHorizontal: spacing * 0.4,
-            marginBottom: spacing * 0.2,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: fontSize*0.7,
-              fontWeight: "bold",
-            }}
-          >
-            Powered by
-          </Text>
-          <Image
-            source={require("../../../assets/images/moongkl/monngkl_logo.jpg")}
-            style={{
-              width: width * 0.09,
-              height: (width * 0.09) / (200 / 86),
-              resizeMode: "contain",
-            }}
-          />
-        </View>
+              {text}
+            </Text>
+          </View>
+        </ImageBackground>
       </ViewShot>
 
       {/* 구분선 */}
@@ -330,8 +257,8 @@ export default function PreviewScreen() {
           borderBottomWidth: 0.5,
           borderBottomColor: "#6d6d6dff",
           width: imageWidth,
-          marginTop: spacing * 2.5,
-          marginBottom: spacing * 2,
+          marginTop: spacing * 4,
+          marginBottom: spacing * 3,
         }}
       />
 

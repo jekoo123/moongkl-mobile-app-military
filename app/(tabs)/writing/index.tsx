@@ -24,7 +24,7 @@ export default function PhotoSelectScreen() {
   const { width, height } = useWindowDimensions();
 
   const numColumns = 2;
-  const spacing = 16;
+  const spacing = Math.min(width, height) * 0.03;
   const imageWidth = (width * 0.9) / numColumns;
   const imageHeight = imageWidth / (4000 / 2250);
 
@@ -43,7 +43,7 @@ export default function PhotoSelectScreen() {
   const logo2Height = logo2Width / logo2Aspect;
 
   return (
-    <View style={[styles.container, { paddingHorizontal: spacing / 2 }]}>
+    <View style={[styles.container, { paddingHorizontal: spacing }]}>
       {/* ===== 상단 로고 ===== */}
       <View
         style={{
@@ -51,8 +51,7 @@ export default function PhotoSelectScreen() {
           justifyContent: "space-between",
           width: "100%",
           alignItems: "center",
-          marginBottom: spacing * 2,
-          paddingHorizontal: spacing,
+          marginBottom: spacing * 3,
         }}
       >
         <Image
@@ -77,19 +76,21 @@ export default function PhotoSelectScreen() {
       <View
         style={{
           flexDirection: "row",
+          width: imageWidth * numColumns,
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginBottom: spacing * 2,
           gap: spacing / 2,
-          width: "100%",
-          marginBottom: spacing * 2.5,
-          paddingHorizontal: spacing / 1.5,
         }}
       >
         <View
           style={{
-            borderRadius: 30,
-            justifyContent: "center",
-            backgroundColor: "#24a4adff",
+            flex: 1,
             height: width / 16,
-            width: width - spacing * (2 / 1.5 + 2) - width * (2 / 15),
+            borderRadius: width / 32,
+            backgroundColor: "#24a4adff",
+            justifyContent: "center",
+            paddingHorizontal: spacing * 0.5,
           }}
         >
           <Text
@@ -100,31 +101,42 @@ export default function PhotoSelectScreen() {
               paddingLeft: spacing * 1.2,
             }}
           >
-            01 | 원하는 스킨을 선택해주세요
+            01 | 원하는 메시지 바탕화면을 선택해주세요
+          </Text>
+        </View>
+        <View
+          style={{
+            width: width / 16,
+            height: width / 16,
+            borderRadius: width / 32,
+            backgroundColor: "#cbc9c9ff",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Text style={{ color: "white", fontSize, fontWeight: "bold" }}>
+            02
           </Text>
         </View>
 
-        {[2, 3].map((n) => (
-          <View
-            key={n}
-            style={{
-              borderRadius: 50,
-              justifyContent: "center",
-              alignItems: "center",
-              backgroundColor: "#cbc9c9ff",
-              width: width / 16,
-              height: width / 16,
-            }}
-          >
-            <Text style={{ color: "white", fontSize, fontWeight: "bold" }}>
-              {n.toString().padStart(2, "0")}
-            </Text>
-          </View>
-        ))}
+        <View
+          style={{
+            width: width / 16,
+            height: width / 16,
+            borderRadius: width / 32,
+            backgroundColor: "#cbc9c9ff",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Text style={{ color: "white", fontSize, fontWeight: "bold" }}>
+            03
+          </Text>
+        </View>
       </View>
 
       {/* ===== 이미지 선택 영역 ===== */}
-      <View style={[styles.grid]}>
+      <View style={[styles.grid, { marginTop: spacing }]}>
         {images.map((img) => (
           <View key={img.id} style={{ alignItems: "center" }}>
             <TouchableOpacity

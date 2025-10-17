@@ -145,10 +145,8 @@ export default function RegisterScreen() {
                 fontWeight: "bold",
                 paddingLeft: spacing * 1.2,
               }}
-              numberOfLines={1}
-              ellipsizeMode="tail"
             >
-              02 | 선택하신 스킨에 자신의 이야기를 적으세요
+              02 | 자랑스런 대한민국 국군에게 응원메시지를 적어주세요
             </Text>
           </View>
           <View
@@ -254,7 +252,7 @@ export default function RegisterScreen() {
                 style={{
                   fontFamily: font.key,
                   fontSize:
-                    font.key === "Jinu" ? fontSize * 1.1 : fontSize * 1.2,
+                    font.key === "Jinu" ? fontSize * 1 : fontSize * 1.2,
                 }}
               >
                 {font.name}

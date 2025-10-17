@@ -140,7 +140,7 @@ export default function PhotoGalleryScreen() {
         source={{ uri: item.cloudfrontUrl }}
         style={{
           width: imageSize,
-          height: imageSize / (1440 / 1080),
+          height: imageSize / (4000 / 2250),
         }}
         resizeMode="contain"
       />
@@ -207,7 +207,7 @@ export default function PhotoGalleryScreen() {
             color: "#222",
           }}
         >
-          이곳에서 &apos;뭉클Here&apos;로 전하신{" "}
+          이곳에서 전하신{" "}
           <Text style={{ color: "#FF6121" }}>응원메세지</Text>
           입니다{"\n"}
           응원해주신 모든 분들께 감사드립니다

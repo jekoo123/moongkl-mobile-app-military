@@ -31,7 +31,7 @@ export default function PhotoDetailScreen() {
 
   const spacing = Math.min(width, height) * 0.03;
   const imageWidth = width * 0.9;
-  const imageHeight = imageWidth / (1440 / 1080);
+  const imageHeight = imageWidth / (4000 / 2250);
   const fontSize = Math.min(width, height) * 0.023;
 
   const logo1Aspect = 921 / 227;
@@ -87,7 +87,7 @@ export default function PhotoDetailScreen() {
           justifyContent: "space-between",
           width: "100%",
           alignItems: "center",
-          marginBottom: spacing * 4.5,
+          marginBottom: spacing * 3.5,
           paddingHorizontal: spacing,
         }}
       >
@@ -138,7 +138,7 @@ export default function PhotoDetailScreen() {
           borderBottomWidth: 0.5,
           borderBottomColor: "#6d6d6dff",
           width: imageWidth,
-          marginBottom: spacing * 2,
+          marginBottom: spacing * 3,
         }}
       />
 
@@ -147,6 +147,7 @@ export default function PhotoDetailScreen() {
         style={{
           flexDirection: "row",
           width: imageWidth / 3,
+          marginBottom: spacing * 3,
         }}
       >
         <Pressable
@@ -179,6 +180,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: "center",
+    justifyContent: "center",
     backgroundColor: "#f7f7f7",
   },
   loadingContainer: {

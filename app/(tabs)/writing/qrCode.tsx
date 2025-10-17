@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import {
@@ -27,9 +28,9 @@ export default function QRCodeScreen() {
     );
   }
 
-  // 서버 엔드포인트 그대로 QR 코드 값으로 사용
+  // 🔴 기존: `/download/${photoId}`
+  // 🔴 변경: `/download-page/${photoId}`  (중간 안내 페이지)
   const qrValue = `${process.env.API_BASE_URL}/download/${photoId}`;
-
   return (
     <View style={styles.container}>
       <Text style={styles.title}>이미지 다운로드 QR</Text>
@@ -39,7 +40,13 @@ export default function QRCodeScreen() {
       </View>
 
       <Text style={styles.description}>
-        휴대폰으로 QR 코드를 스캔하면{"\n"}이미지를 바로 다운로드할 수 있습니다.
+        휴대폰으로 QR 코드를 스캔하면{"\n"}이미지를 다운로드할 수 있습니다.
+      </Text>
+
+      <Text style={{...styles.description, color:"#FF6121"}}>
+        아이폰의 경우 파일{" "}
+        <Ionicons name="arrow-forward" size={16} color="red" /> 다운로드에서
+        확인하세요
       </Text>
 
       <TouchableOpacity
