@@ -20,7 +20,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="Index"
+        name="index"
         options={{
           title: "ImHere",
           tabBarIcon: ({ color }) => (
