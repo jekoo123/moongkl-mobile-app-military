@@ -338,7 +338,7 @@ export default function RegisterScreen() {
             }}
           >
             <Text style={{ color: "#fff", fontSize: fontSize * 1.2 }}>
-              미리보기
+              다음
             </Text>
           </Pressable>
         </View>
